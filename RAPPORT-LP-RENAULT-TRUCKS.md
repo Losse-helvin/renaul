@@ -86,3 +86,17 @@ Temps estimé pour finaliser (hors validation client) : **~1 h** technique + 30 
 ## 9. Points nécessitant une décision humaine
 
 formIds CRM · GTM · droits images Trafic · prix/offres (kitmail muet) · identité juridique RT comme responsable de traitement · publication.
+
+---
+
+## Addendum 2026-12-09 (post-fusion PR #1) — Thème aligné sur les kitsmails
+
+Sur demande du client, les deux pages ont été réalignées sur les deux HTML de kitmails (`Renault Trucks E-Tech Trafic.html`, `Renault Trucks Master électrique.html`) comme références **couleur, thème, contenu** :
+
+- **Palette exacte des kitsmails** : canvas `#F1F1F1`, panneaux `#FFFFFF`, bloc hero `#000C1C`, bandeau pied `#232323`, texte `#000000` (plus aucun bleu nuit/jaune UbePro initial). Accent unique : rouge Renault Trucks `#E2001A` (liseré rouge des véhicules).
+- **Typo/thème** : Barlow, titres uppercase très bold (comme les `txt-44` des kitsmails), boutons uppercase, rayon 2px, blocs plats juxtaposés façon email (bordures 1px, pas d'ombres lourdes).
+- **Contenu conservé** : H1/CTA/argumentaire reprennent littéralement les messages kitmails (« Entre pros, on se comprend », CTA « Échanger avec un conseiller » / « Réserver un essai », H2 « Nouveau Renault Trucks E-Tech Trafic » / « Thermique ou électrique », pitch brouette/skateboard verbatim, mentions Hellolead).
+- **Structure web conservée** (hero 2 colonnes, chiffres clés, cartes versions, arguments, galerie, encart conversion, formulaire 2 étapes, FAQ, mentions) — adaptée au thème, pas une copie des limites email (600px, tables, no-JS).
+- Buttons du module SMS passés en rouge kitmail (`#E2001A`) au lieu du bleu `#1b5fd9` d'origine.
+- Les visuels kitmails (`header.jpg`, `cta.png`, `logo.png`, hébergés sur pics.nocibpo.com) sont **inaccessibles** depuis le sandbox (échec TLS) — logo Renault Trucks recréé en SVG (losange blanc/rouge), CTA récréés en CSS/red buttons.
+- Tests re-passés : parse HTML OK, `node --check` OK, jsdom OK (0 erreur JS, tracking propagé).
