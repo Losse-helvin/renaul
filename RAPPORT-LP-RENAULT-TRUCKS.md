@@ -100,3 +100,12 @@ Sur demande du client, les deux pages ont été réalignées sur les deux HTML d
 - Buttons du module SMS passés en rouge kitmail (`#E2001A`) au lieu du bleu `#1b5fd9` d'origine.
 - Les visuels kitmails (`header.jpg`, `cta.png`, `logo.png`, hébergés sur pics.nocibpo.com) sont **inaccessibles** depuis le sandbox (échec TLS) — logo Renault Trucks recréé en SVG (losange blanc/rouge), CTA récréés en CSS/red buttons.
 - Tests re-passés : parse HTML OK, `node --check` OK, jsdom OK (0 erreur JS, tracking propagé).
+
+---
+
+## Addendum 2026-12-09 (b) — Feedback visuel client
+
+1. **Barres décoratives supprimées** (« traces d'IA ») : retraits de `.eyebrow::before` et `.kicker::before` (filets rouges avant les surtitres). Plus aucun filet décoratif artificiel.
+2. **Mentions légales** remplacées par le texte des kitsmails (source de référence) : réseau Hellolead, CNIL 1750751, droit d'accès/modification/rectification/suppression (art. 34 loi Informatique et Libertés), note de désinscription avec **[À VALIDER — client]** (lien de désinscription fourni par la plateforme d'envoi), contact DPO dpo@ubepro.fr + liens Mentions légales / Politique de confidentialité Ubepro vérifiés. Les données techniques véhicule (homologation en cours, etc.) sont conservées dans le §1.
+3. **Formulaire déplacé dans le hero** : colonne de droite en PC (haut de page, toujours visible sans scroll), **première position en mobile** (`order:-1`) ; colonne gauche = accroche + CTA + véhicule. Les 3 assurances ont été condensées sous le formulaire (`hero-assure`). Le formulaire autonome (id `formulaire`), la vérification SMS et le tracking (UTM/click IDs propagés, test jsdom 0 erreur) sont conservés à l'identique.
+4. HTML re-validé (0 erreur, 0 balise non fermée), navigation clavier testée (focus visible), `node --check` OK, jsdom OK, pages servies en HTTP 200.
