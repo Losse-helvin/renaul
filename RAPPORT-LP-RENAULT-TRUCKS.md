@@ -109,3 +109,21 @@ Sur demande du client, les deux pages ont été réalignées sur les deux HTML d
 2. **Mentions légales** remplacées par le texte des kitsmails (source de référence) : réseau Hellolead, CNIL 1750751, droit d'accès/modification/rectification/suppression (art. 34 loi Informatique et Libertés), note de désinscription avec **[À VALIDER — client]** (lien de désinscription fourni par la plateforme d'envoi), contact DPO dpo@ubepro.fr + liens Mentions légales / Politique de confidentialité Ubepro vérifiés. Les données techniques véhicule (homologation en cours, etc.) sont conservées dans le §1.
 3. **Formulaire déplacé dans le hero** : colonne de droite en PC (haut de page, toujours visible sans scroll), **première position en mobile** (`order:-1`) ; colonne gauche = accroche + CTA + véhicule. Les 3 assurances ont été condensées sous le formulaire (`hero-assure`). Le formulaire autonome (id `formulaire`), la vérification SMS et le tracking (UTM/click IDs propagés, test jsdom 0 erreur) sont conservés à l'identique.
 4. HTML re-validé (0 erreur, 0 balise non fermée), navigation clavier testée (focus visible), `node --check` OK, jsdom OK, pages servies en HTTP 200.
+
+---
+
+## Addendum 2026-12-09 (c) — Duplication des pages officielles essaiauto.fr
+
+À la demande du client, deux LP supplémentaires ont été créées en dupliquant les pages officielles Renault Trucks `essaiauto.fr` (campagne `2026-11-renault-master` / `2026-11-renault-trafic`) :
+
+| Nouvelle LP | Page officielle dupliquée | Dossier |
+|---|---|---|
+| E-Tech Trafic (officielle) | `https://renault.essaiauto.fr/trafic` | `renault-trucks-e-tech-trafic-officiel/` |
+| Master (officielle) | `https://renault.essaiauto.fr/master?utm_campaign=2026-11-renault-master&utm_source=email…` | `renault-trucks-master-officiel/` |
+
+- **Contenu repris à l'identique de l'original** (ordre et textes) : hero « Entre pros, on se comprend » + pitch brouette/skateboard verbatim, bandeau véhicule (`Thermique ou électrique` / `Nouveau Renault Trucks E-Tech Trafic`), section « Services dédiés aux professionnels » (Rendez-vous et horaires ; Proximité et dépannage — 310 points de service, dépannage 24 h/24 et 7 j/7), CTA officiels (« Demander un essai » Master / « Échanger avec un conseiller » Trafic).
+- **Design** : hero plein écran sur le visuel officiel `pros.jpg`, bandeau `banner_resp.jpg`, cartes services `service-rdv.jpg` / `service-depannage.jpg`. Les images sont référencées par leurs URLs officielles `renault.essaiauto.fr/assets/2026-11-renault-{master,trafic}/img/…` (le sandbox ne peut pas les télécharger — TLS sortant bloqué vers ce domaine ; à rapatrier en local avant production si hébergement autonome souhaité).
+- **Formulaire** : même mécanique UbePro que les deux LP précédentes (2 étapes, SMS obligatoire, honeypot, UTM/click IDs, CRM Hellolead + Sheets, dataLayer `formulaire_lead`), avec des identifiants distincts : `Renault-Trucks-ETech-Trafic-Officiel-Form` / `Renault-Trucks-Master-Officiel-Form`.
+- **[À VALIDER]** : 2 nouveaux formIds CRM Hellolead à enregistrer pour ces duplications (placeholders dédiés dans chaque `lead-handler.js`). Aucun lead n'a été simulé.
+- Tests : parse HTML 0 erreur, jsdom OK (0 erreur JS, UTM/gclid/fbclid propagés, étape 1→2 OK), pages servies en HTTP 200 (16,7 Ko / 16,5 Ko).
+- Déploiement cible (non effectué) : `/renault-trucks-e-tech-trafic-officiel/` et `/renault-trucks-master-officiel/` à la racine d'ubepro.fr.
