@@ -109,13 +109,13 @@
       '.sms-verification{margin:10px 0 4px;font-size:14px;line-height:1.45}' +
       '.sms-verification .sms-send,.sms-verification .sms-check{appearance:none;border:0;cursor:pointer;' +
         'border-radius:6px;padding:10px 16px;font-size:14px;font-weight:600;line-height:1}' +
-      '.sms-verification .sms-send{background:#1b5fd9;color:#fff}' +
-      '.sms-verification .sms-check{background:#eef3fb;color:#1b5fd9;border:1px solid #1b5fd9}' +
+      '.sms-verification .sms-send{background:#E2001A;color:#fff}' +
+      '.sms-verification .sms-check{background:#fff;color:#E2001A;border:1px solid #E2001A}' +
       '.sms-verification button[disabled]{opacity:.55;cursor:not-allowed}' +
       '.sms-verification .sms-help{margin:6px 0 0;color:#5b6675;font-size:12.5px}' +
       '.sms-verification .sms-code-wrap{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
       '.sms-verification .sms-code-wrap[hidden]{display:none}' +
-      '.sms-verification .sms-code{width:170px;max-width:60vw;padding:10px 12px;border:1px solid #b9c2cf;' +
+      '.sms-verification .sms-code{width:170px;max-width:60vw;padding:10px 12px;border:1px solid #c9c9c9;' +
         'border-radius:6px;font-size:16px;letter-spacing:3px}' +
       '.sms-verification .sms-message{margin:8px 0 0;min-height:1em}' +
       '.sms-verification .sms-message.is-error{color:#c62828}' +
